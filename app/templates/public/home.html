@@ -1,0 +1,184 @@
+{% extends "base.html" %}
+
+{% block title %}Accueil — INTIC CONGO DIGITAL HUB{% endblock %}
+
+{% block content %}
+<!-- 1. Bannière institutionnelle -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <span class="hero-pill">RD Congo • Innovation Numérique</span>
+        <h1 class="hero-title">Bâtir l'Avenir Technologique &amp; Logiciel du Congo</h1>
+        <p class="hero-desc">
+          INTIC CONGO DIGITAL HUB est le centre pionnier dédié aux technologies émergentes :
+          Intelligence Artificielle, Génie Logiciel &amp; Cloud, Cybersécurité et Incubation de Startups.
+          En RD Congo, nous formons les talents d'élite et développons les solutions numériques de demain.
+        </p>
+        <div class="hero-actions">
+          <a href="#poles" class="btn btn-primary">Découvrir nos Pôles Tech</a>
+          <a href="{{ url_for('auth.register') }}" class="btn btn-outline">Rejoindre la Communauté</a>
+        </div>
+      </div>
+
+      <div class="hero-panel">
+        <div class="hero-panel-head">
+          <img src="{{ url_for('static', filename='img/logo-intic.png') }}" alt="INTIC" class="brand-logo" />
+          <div>
+            <strong style="color: var(--intic-dark); display: block;">INTIC CONGO DIGITAL HUB</strong>
+            <span style="font-size: 0.82rem; color: var(--intic-muted);">Écosystème Technologique • RDC</span>
+          </div>
+        </div>
+        <ul class="hero-panel-list">
+          <li><span>Intelligence Artificielle</span><span class="badge badge-red">Pôle 01</span></li>
+          <li><span>Génie Logiciel &amp; Cloud</span><span class="badge badge-red">Pôle 02</span></li>
+          <li><span>Cybersécurité &amp; Réseaux</span><span class="badge badge-red">Pôle 03</span></li>
+          <li><span>Incubation &amp; Startups</span><span class="badge badge-red">Pôle 04</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Chiffres clés -->
+    <div class="kpi-grid" style="margin-top: 38px; margin-bottom: 0;">
+      <div class="card kpi-card">
+        <div>
+          <div style="font-size: 0.82rem; color: var(--intic-muted);">Talents &amp; Développeurs</div>
+          <div style="font-size: 1.55rem; font-weight: 700; color: var(--intic-dark);">500+</div>
+        </div>
+        <div class="kpi-icon">01</div>
+      </div>
+      <div class="card kpi-card">
+        <div>
+          <div style="font-size: 0.82rem; color: var(--intic-muted);">Startups &amp; Projets</div>
+          <div style="font-size: 1.55rem; font-weight: 700; color: var(--intic-dark);">15+</div>
+        </div>
+        <div class="kpi-icon">02</div>
+      </div>
+      <div class="card kpi-card">
+        <div>
+          <div style="font-size: 0.82rem; color: var(--intic-muted);">Pôles d'Excellence</div>
+          <div style="font-size: 1.55rem; font-weight: 700; color: var(--intic-dark);">4</div>
+        </div>
+        <div class="kpi-icon">03</div>
+      </div>
+      <div class="card kpi-card">
+        <div>
+          <div style="font-size: 0.82rem; color: var(--intic-muted);">Taux de Réussite</div>
+          <div style="font-size: 1.55rem; font-weight: 700; color: var(--intic-dark);">98%</div>
+        </div>
+        <div class="kpi-icon">04</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Présentation des 4 Pôles -->
+<section class="section" id="poles">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-tag">Nos Expertises</span>
+      <h2 class="section-title">Nos Pôles de Spécialisation Technologique</h2>
+      <p class="section-sub">Quatre axes complémentaires pour former, innover et propulser l'écosystème numérique en RD Congo.</p>
+    </div>
+
+    <div class="poles-grid">
+      <article class="card pole-card">
+        <div class="kpi-icon">IA</div>
+        <h3>Intelligence Artificielle</h3>
+        <p>Recherche appliquée, modèles prédictifs et solutions d'IA adaptées aux réalités locales.</p>
+      </article>
+      <article class="card pole-card">
+        <div class="kpi-icon">GL</div>
+        <h3>Génie Logiciel &amp; Cloud</h3>
+        <p>Conception d'applications web et mobiles robustes avec des architectures cloud modernes.</p>
+      </article>
+      <article class="card pole-card">
+        <div class="kpi-icon">CS</div>
+        <h3>Cybersécurité &amp; Réseaux</h3>
+        <p>Audit, sécurisation des infrastructures critiques et formation à la défense numérique.</p>
+      </article>
+      <article class="card pole-card">
+        <div class="kpi-icon">ST</div>
+        <h3>Incubation &amp; Startups</h3>
+        <p>Accompagnement technique, mentorat et structuration des jeunes entreprises innovantes.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Vision Nationale -->
+<section class="section" style="padding-top: 0;">
+  <div class="container">
+    <div class="vision-box">
+      <div>
+        <span class="section-tag">Notre Vision Nationale</span>
+        <h2 class="section-title">Faire de la RDC un Hub Numérique Incontournable en Afrique Centrale</h2>
+        <p class="section-sub" style="margin-bottom: 20px;">
+          Nous bâtissons l'indépendance technologique de la République Démocratique du Congo grâce à la maîtrise des outils numériques et à l'excellence locale.
+        </p>
+        <a href="{{ url_for('public.about') }}" class="btn btn-outline btn-sm">En savoir plus sur la gouvernance →</a>
+      </div>
+      <div class="vision-points">
+        <div class="vision-item"><strong>✓</strong> Formations certifiantes alignées sur le marché international</div>
+        <div class="vision-item"><strong>✓</strong> Espace de travail moderne et laboratoire de recherche tech</div>
+        <div class="vision-item"><strong>✓</strong> Réseau d'experts de la diaspora et partenariats internationaux</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Dernières Actualités -->
+<section class="section" style="padding-top: 0;">
+  <div class="container">
+    <div style="display: flex; justify-content: space-between; align-items: end; margin-bottom: 22px; flex-wrap: wrap; gap: 12px;">
+      <div>
+        <span class="section-tag">Actualités &amp; Événements</span>
+        <h2 class="section-title" style="margin-bottom: 0;">Dernières Nouvelles du Hub Tech</h2>
+      </div>
+      <a href="{{ url_for('public.news') }}" class="btn btn-outline btn-sm">Toutes les actualités</a>
+    </div>
+
+    <div class="grid-2">
+      {% if news_list is defined and news_list %}
+        {% for item in news_list[:2] %}
+          <article class="card">
+            <span class="badge badge-neutral">{{ item.date }}</span>
+            <h3 style="margin: 12px 0 8px; color: var(--intic-dark);">{{ item.title }}</h3>
+            <p style="margin: 0 0 14px; color: var(--intic-muted); font-size: 0.92rem;">{{ item.summary }}</p>
+            <a href="{{ url_for('public.news') }}" style="color: var(--intic-red); font-weight: 600; font-size: 0.88rem;">Lire la suite →</a>
+          </article>
+        {% endfor %}
+      {% else %}
+        <article class="card">
+          <span class="badge badge-neutral">Hub Tech</span>
+          <h3 style="margin: 12px 0 8px; color: var(--intic-dark);">Lancement des nouveaux programmes de formation</h3>
+          <p style="margin: 0 0 14px; color: var(--intic-muted); font-size: 0.92rem;">Découvrez les nouvelles cohortes en Génie Logiciel, Intelligence Artificielle et Cybersécurité.</p>
+          <a href="{{ url_for('public.news') }}" style="color: var(--intic-red); font-weight: 600; font-size: 0.88rem;">Lire la suite →</a>
+        </article>
+        <article class="card">
+          <span class="badge badge-neutral">Incubation</span>
+          <h3 style="margin: 12px 0 8px; color: var(--intic-dark);">Appel à projets pour les startups numériques</h3>
+          <p style="margin: 0 0 14px; color: var(--intic-muted); font-size: 0.92rem;">Rejoignez l'incubateur INTIC CONGO et bénéficiez d'un accompagnement technique dédié.</p>
+          <a href="{{ url_for('public.news') }}" style="color: var(--intic-red); font-weight: 600; font-size: 0.88rem;">Lire la suite →</a>
+        </article>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<!-- 5. Appel à l'action -->
+<section class="section" style="padding-top: 0;">
+  <div class="container">
+    <div class="cta-box">
+      <h2 class="section-title">Prêt à Propulser Vos Compétences Tech au Niveau Supérieur ?</h2>
+      <p class="section-sub" style="margin: 0 auto 24px; max-width: 580px;">
+        Que vous soyez étudiant, développeur, porteur de projet ou entreprise, rejoignez l'écosystème numérique d'INTIC CONGO DIGITAL HUB.
+      </p>
+      <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+        <a href="{{ url_for('auth.register') }}" class="btn btn-primary">Créer un Compte Membre</a>
+        <a href="{{ url_for('public.contact') }}" class="btn btn-outline">Contacter l'Équipe</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

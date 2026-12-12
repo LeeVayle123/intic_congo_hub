@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+
+{% block title %}Espace Membre — INTIC CONGO DIGITAL HUB{% endblock %}
+
+{% block layout %}
+<div class="app-shell">
+  <!-- Sidebar -->
+  <aside class="sidebar" id="appSidebar">
+    <div>
+      <a href="{{ url_for('public.home') }}" class="brand">
+        <img src="{{ url_for('static', filename='img/logo-intic.png') }}" alt="Logo INTIC" class="brand-logo" />
+        <span class="brand-text">
+          <span class="brand-name">INTIC CONGO</span>
+          <span class="brand-sub">Digital Hub</span>
+        </span>
+      </a>
+
+      <ul class="sidebar-nav">
+        <li>
+          <a href="{{ url_for('members.dashboard') }}" class="sidebar-link active">Tableau de bord</a>
+        </li>
+        <li>
+          <a href="{{ url_for('members.profile') }}" class="sidebar-link">Mon Profil</a>
+        </li>
+        <li>
+          <a href="#ressources" class="sidebar-link">Ressources internes</a>
+        </li>
+        {% if current_user is defined and current_user.is_authenticated and current_user.role == 'admin' %}
+          <li>
+            <a href="{{ url_for('admin_panel.dashboard') }}" class="sidebar-link">Espace Admin</a>
+          </li>
+        {% endif %}
+      </ul>
+
+      <div class="sidebar-divider"></div>
+
+      <ul class="sidebar-nav" style="margin-top: 0;">
+        <li><a href="{{ url_for('public.home') }}" class="sidebar-link">Accueil public</a></li>
+        <li><a href="{{ url_for('public.news') }}" class="sidebar-link">Actualités</a></li>
+        <li><a href="{{ url_for('public.contact') }}" class="sidebar-link">Contact</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="sidebar-divider"></div>
+      <a href="{{ url_for('auth.logout') }}" class="sidebar-link" style="color: var(--intic-red);">Déconnexion</a>
+    </div>
+  </aside>
+
+  <!-- Zone Principale -->
+  <div class="app-main">
+    <header class="app-topbar">
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <button class="nav-toggle" type="button" onclick="document.getElementById('appSidebar').classList.toggle('open')" aria-label="Menu">☰</button>
+        <div>
+          <strong style="color: var(--intic-dark); font-size: 1.05rem;">
+            Bonjour, {{ current_user.full_name if current_user is defined and current_user.full_name is defined else 'Membre' }}
+          </strong>
+          <span class="badge badge-red" style="margin-left: 8px;">Membre</span>
+        </div>
+      </div>
+
+      <div class="topbar-search">
+        <input type="search" placeholder="Rechercher une ressource ou un pôle..." />
+      </div>
+
+      <a href="{{ url_for('members.profile') }}" class="btn btn-outline btn-sm">Mon Profil</a>
+    </header>
+
+    <main class="app-content">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <div class="flash-stack" style="margin-top: 0;">
+            {% for category, message in messages %}
+              <div class="flash-alert flash-{{ category }}">
+                <span>{{ message }}</span>
+                <button class="flash-close" type="button" onclick="this.parentElement.remove()">×</button>
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+
+      <!-- Vue d'ensemble (KPIs) -->
+      <div class="kpi-grid">
+        <div class="card kpi-card">
+          <div>
+            <div style="font-size: 0.82rem; color: var(--intic-muted);">Mon Pôle</div>
+            <div style="font-size: 1.15rem; font-weight: 700; color: var(--intic-dark);">
+              {{ current_user.pole if current_user is defined and current_user.pole is defined else 'Génie Logiciel' }}
+            </div>
+          </div>
+          <div class="kpi-icon">PL</div>
+        </div>
+        <div class="card kpi-card">
+          <div>
+            <div style="font-size: 0.82rem; color: var(--intic-muted);">Projets actifs</div>
+            <div style="font-size: 1.45rem; font-weight: 700; color: var(--intic-dark);">{{ projects_count if projects_count is defined else 2 }}</div>
+          </div>
+          <div class="kpi-icon">PR</div>
+        </div>
+        <div class="card kpi-card">
+          <div>
+            <div style="font-size: 0.82rem; color: var(--intic-muted);">Ressources</div>
+            <div style="font-size: 1.45rem; font-weight: 700; color: var(--intic-dark);">{{ resources_count if resources_count is defined else 12 }}</div>
+          </div>
+          <div class="kpi-icon">RS</div>
+        </div>
+        <div class="card kpi-card">
+          <div>
+            <div style="font-size: 0.82rem; color: var(--intic-muted);">Statut compte</div>
+            <div style="margin-top: 4px;"><span class="badge badge-ok">Actif</span></div>
+          </div>
+          <div class="kpi-icon">OK</div>
+        </div>
+      </div>
+
+      <!-- Accès rapide aux ressources internes + Actualités -->
+      <div class="grid-2" id="ressources">
+        <section class="card">
+          <h2 style="margin: 0 0 6px; font-size: 1.1rem; color: var(--intic-dark);">Accès rapide — Ressources internes</h2>
+          <p style="margin: 0 0 18px; font-size: 0.86rem; color: var(--intic-muted);">Documents, guides et outils de votre pôle.</p>
+
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <a href="{{ url_for('public.about') }}" class="vision-item" style="display: flex; justify-content: space-between; align-items: center;">
+              <span><strong>Gouvernance &amp; Charte</strong><br /><small style="color: var(--intic-muted);">Règlement et fonctionnement du hub</small></span>
+              <span style="color: var(--intic-red);">→</span>
+            </a>
+            <a href="{{ url_for('members.profile') }}" class="vision-item" style="display: flex; justify-content: space-between; align-items: center;">
+              <span><strong>Mes Spécialités &amp; Coordonnées</strong><br /><small style="color: var(--intic-muted);">Mettre à jour votre fiche membre</small></span>
+              <span style="color: var(--intic-red);">→</span>
+            </a>
+            <a href="{{ url_for('public.news') }}" class="vision-item" style="display: flex; justify-content: space-between; align-items: center;">
+              <span><strong>Annonces &amp; Cohortes</strong><br /><small style="color: var(--intic-muted);">Prochaines sessions et événements</small></span>
+              <span style="color: var(--intic-red);">→</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 style="margin: 0 0 6px; font-size: 1.1rem; color: var(--intic-dark);">Dernières actualités du Hub</h2>
+          <p style="margin: 0 0 18px; font-size: 0.86rem; color: var(--intic-muted);">Informations récentes pour les membres.</p>
+
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <div style="padding-bottom: 12px; border-bottom: 1px solid var(--intic-border); display: flex; justify-content: space-between; gap: 12px;">
+              <strong style="font-size: 0.92rem; color: var(--intic-dark);">Nouvelles cohortes Génie Logiciel &amp; IA</strong>
+              <span style="font-size: 0.8rem; color: var(--intic-muted); white-space: nowrap;">Déc. 2026</span>
+            </div>
+            <div style="padding-bottom: 12px; border-bottom: 1px solid var(--intic-border); display: flex; justify-content: space-between; gap: 12px;">
+              <strong style="font-size: 0.92rem; color: var(--intic-dark);">Programme d'incubation startups RDC</strong>
+              <span style="font-size: 0.8rem; color: var(--intic-muted); white-space: nowrap;">Nov. 2026</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; gap: 12px;">
+              <strong style="font-size: 0.92rem; color: var(--intic-dark);">Atelier Cybersécurité &amp; Bonnes Pratiques</strong>
+              <span style="font-size: 0.8rem; color: var(--intic-muted); white-space: nowrap;">Nov. 2026</span>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}Contact — INTIC CONGO DIGITAL HUB{% endblock %}
+
+{% block content %}
+<section class="hero" style="padding: 48px 0;">
+  <div class="container">
+    <span class="hero-pill">Contact</span>
+    <h1 class="hero-title">Contacter l'Équipe INTIC CONGO</h1>
+    <p class="hero-desc" style="margin-bottom: 0;">
+      Une question sur nos pôles tech, nos formations ou un partenariat en RD Congo ? Écrivez-nous directement.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="grid-2" style="align-items: start;">
+      <!-- Formulaire de contact -->
+      <div class="card" style="padding: 28px;">
+        <h2 style="margin: 0 0 6px; font-size: 1.25rem; color: var(--intic-dark);">Envoyer un message</h2>
+        <p style="margin: 0 0 22px; font-size: 0.9rem; color: var(--intic-muted);">
+          Notre équipe vous répondra dans les plus brefs délais.
+        </p>
+
+        <form method="POST" action="{{ url_for('public.contact') }}" novalidate>
+          {% if form is defined %}{{ form.hidden_tag() }}{% endif %}
+
+          <div class="form-group">
+            <label class="form-label" for="nom">Nom complet *</label>
+            <input type="text" id="nom" name="nom" class="form-control"
+                   value="{{ form.nom.data if form is defined and form.nom is defined and form.nom.data else '' }}"
+                   placeholder="Votre nom et prénom" required />
+            {% if form is defined and form.nom is defined and form.nom.errors %}
+              <div class="form-error">{{ form.nom.errors[0] }}</div>
+            {% endif %}
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="email">Adresse e-mail *</label>
+            <input type="email" id="email" name="email" class="form-control"
+                   value="{{ form.email.data if form is defined and form.email is defined and form.email.data else '' }}"
+                   placeholder="nom@exemple.com" required />
+            {% if form is defined and form.email is defined and form.email.errors %}
+              <div class="form-error">{{ form.email.errors[0] }}</div>
+            {% endif %}
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="msg">Message *</label>
+            <textarea id="msg" name="msg" rows="5" class="form-control"
+                      placeholder="Décrivez votre demande..." required>{{ form.msg.data if form is defined and form.msg is defined and form.msg.data else '' }}</textarea>
+            {% if form is defined and form.msg is defined and form.msg.errors %}
+              <div class="form-error">{{ form.msg.errors[0] }}</div>
+            {% endif %}
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Envoyer le message</button>
+        </form>
+      </div>
+
+      <!-- Coordonnées -->
+      <div style="display: flex; flex-direction: column; gap: 18px;">
+        <div class="card">
+          <span class="badge badge-red">Localisation</span>
+          <h3 style="margin: 12px 0 6px; font-size: 1.05rem; color: var(--intic-dark);">INTIC CONGO DIGITAL HUB</h3>
+          <p style="margin: 0; color: var(--intic-muted); font-size: 0.92rem;">
+            République Démocratique du Congo (RDC)
+          </p>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-neutral">Pôles &amp; Orientations</span>
+          <ul class="footer-list" style="margin-top: 12px;">
+            <li>• Adhésion &amp; Formations : via l'espace inscription</li>
+            <li>• Projets &amp; Startups : pôle Incubation</li>
+            <li>• Partenariats institutionnels : coordination du hub</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

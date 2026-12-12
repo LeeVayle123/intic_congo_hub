@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}Actualités — INTIC CONGO DIGITAL HUB{% endblock %}
+
+{% block content %}
+<section class="hero" style="padding: 48px 0;">
+  <div class="container">
+    <span class="hero-pill">Actualités &amp; Événements</span>
+    <h1 class="hero-title">Dernières Nouvelles du Hub Tech</h1>
+    <p class="hero-desc" style="margin-bottom: 0;">
+      Suivez les lancements de cohortes, les conférences, les hackathons et les projets portés par la communauté INTIC CONGO.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="grid-3">
+      {% set articles = news_list if news_list is defined else (news if news is defined else []) %}
+
+      {% if articles %}
+        {% for article in articles %}
+          <article class="card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 14px;">
+            <div>
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px;">
+                <span class="badge badge-red">{{ article.category or 'Actualité' }}</span>
+                <span style="font-size: 0.8rem; color: var(--intic-muted);">{{ article.date }}</span>
+              </div>
+              <h3 style="margin: 0 0 10px; font-size: 1.08rem; color: var(--intic-dark);">{{ article.title }}</h3>
+              <p style="margin: 0; color: var(--intic-muted); font-size: 0.91rem;">{{ article.summary or article.content }}</p>
+            </div>
+            {% if article.author %}
+              <div style="padding-top: 12px; border-top: 1px solid var(--intic-border); font-size: 0.82rem; color: var(--intic-muted);">
+                Publié par <strong style="color: var(--intic-dark);">{{ article.author }}</strong>
+              </div>
+            {% endif %}
+          </article>
+        {% endfor %}
+      {% else %}
+        <article class="card">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+            <span class="badge badge-red">Formation</span>
+            <span style="font-size: 0.8rem; color: var(--intic-muted);">Décembre 2026</span>
+          </div>
+          <h3 style="margin: 0 0 10px; font-size: 1.08rem; color: var(--intic-dark);">Nouvelles cohortes Génie Logiciel &amp; IA</h3>
+          <p style="margin: 0; color: var(--intic-muted); font-size: 0.91rem;">
+            Les inscriptions pour les prochains ateliers pratiques de programmation et d'intelligence artificielle sont ouvertes aux membres.
+          </p>
+        </article>
+
+        <article class="card">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+            <span class="badge badge-neutral">Incubation</span>
+            <span style="font-size: 0.8rem; color: var(--intic-muted);">Novembre 2026</span>
+          </div>
+          <h3 style="margin: 0 0 10px; font-size: 1.08rem; color: var(--intic-dark);">Accompagnement des projets startups</h3>
+          <p style="margin: 0; color: var(--intic-muted); font-size: 0.91rem;">
+            Le pôle Incubation &amp; Startups lance son programme de mentorat technique pour les porteurs de projets numériques en RD Congo.
+          </p>
+        </article>
+
+        <article class="card">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+            <span class="badge badge-neutral">Cybersécurité</span>
+            <span style="font-size: 0.8rem; color: var(--intic-muted);">Novembre 2026</span>
+          </div>
+          <h3 style="margin: 0 0 10px; font-size: 1.08rem; color: var(--intic-dark);">Atelier de sensibilisation à la sécurité réseau</h3>
+          <p style="margin: 0; color: var(--intic-muted); font-size: 0.91rem;">
+            Retour sur la session dédiée aux bonnes pratiques de protection des applications web et des systèmes d'information.
+          </p>
+        </article>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block title %}Inscription — INTIC CONGO DIGITAL HUB{% endblock %}
+
+{% block content %}
+<section class="auth-wrap">
+  <div class="card auth-card" style="padding: 32px; max-width: 480px;">
+    <div style="text-align: center; margin-bottom: 24px;">
+      <img src="{{ url_for('static', filename='img/logo-intic.png') }}" alt="Logo INTIC" class="brand-logo" style="margin: 0 auto 12px; width: 48px; height: 48px;" />
+      <h1 style="margin: 0 0 6px; font-size: 1.4rem; color: var(--intic-dark);">Créer un Compte Membre</h1>
+      <p style="margin: 0; font-size: 0.9rem; color: var(--intic-muted);">Rejoignez la communauté INTIC CONGO DIGITAL HUB</p>
+    </div>
+
+    <form id="registerForm" method="POST" action="{{ url_for('auth.register') }}" novalidate>
+      {% if form is defined %}{{ form.hidden_tag() }}{% endif %}
+
+      <div class="form-group">
+        <label class="form-label" for="full_name">Nom complet *</label>
+        <input type="text" id="full_name" name="full_name" class="form-control"
+               value="{{ form.full_name.data if form is defined and form.full_name is defined and form.full_name.data else '' }}"
+               placeholder="Ex. : Franthesa M." required />
+        <div class="form-error" data-error-for="full_name">
+          {% if form is defined and form.full_name is defined and form.full_name.errors %}{{ form.full_name.errors[0] }}{% endif %}
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="email">Adresse e-mail *</label>
+        <input type="email" id="email" name="email" class="form-control"
+               value="{{ form.email.data if form is defined and form.email is defined and form.email.data else '' }}"
+               placeholder="nom@exemple.com" required />
+        <div class="form-error" data-error-for="email">
+          {% if form is defined and form.email is defined and form.email.errors %}{{ form.email.errors[0] }}{% endif %}
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="pole">Pôle technologique souhaité *</label>
+        <select id="pole" name="pole" class="form-control" required>
+          <option value="">-- Choisir un pôle --</option>
+          <option value="ia">Intelligence Artificielle</option>
+          <option value="genie_logiciel">Génie Logiciel &amp; Cloud</option>
+          <option value="cybersecurite">Cybersécurité &amp; Réseaux</option>
+          <option value="incubation">Incubation &amp; Startups</option>
+        </select>
+        <div class="form-error" data-error-for="pole"></div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="password">Mot de passe *</label>
+        <input type="password" id="password" name="password" class="form-control" placeholder="Minimum 6 caractères" required />
+        <div class="form-error" data-error-for="password">
+          {% if form is defined and form.password is defined and form.password.errors %}{{ form.password.errors[0] }}{% endif %}
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="confirm_password">Confirmer le mot de passe *</label>
+        <input type="password" id="confirm_password" name="confirm_password" class="form-control" placeholder="••••••••" required />
+        <div class="form-error" data-error-for="confirm_password"></div>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block" style="margin-top: 6px;">Créer mon compte</button>
+    </form>
+
+    <div style="margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--intic-border); text-align: center; font-size: 0.88rem; color: var(--intic-muted);">
+      Déjà inscrit ?
+      <a href="{{ url_for('auth.login') }}" style="color: var(--intic-red); font-weight: 600;">Se connecter</a>
+      <br />
+      <a href="{{ url_for('public.home') }}" style="display: inline-block; margin-top: 8px; color: var(--intic-muted);">← Retour à l'accueil</a>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.getElementById('registerForm').addEventListener('submit', function (e) {
+    let valid = true;
+    ['full_name', 'email', 'pole', 'password', 'confirm_password'].forEach(function (id) {
+      const el = document.getElementById(id);
+      const err = document.querySelector('[data-error-for="' + id + '"]');
+      if (!el.value.trim()) {
+        el.style.borderColor = 'var(--intic-red)';
+        err.textContent = 'Ce champ est obligatoire.';
+        valid = false;
+      } else {
+        el.style.borderColor = '';
+        err.textContent = '';
+      }
+    });
+    const pwd = document.getElementById('password');
+    const cpwd = document.getElementById('confirm_password');
+    if (pwd.value && cpwd.value && pwd.value !== cpwd.value) {
+      cpwd.style.borderColor = 'var(--intic-red)';
+      document.querySelector('[data-error-for="confirm_password"]').textContent = 'Les mots de passe ne correspondent pas.';
+      valid = false;
+    }
+    if (!valid) e.preventDefault();
+  });
+</script>
+{% endblock %}

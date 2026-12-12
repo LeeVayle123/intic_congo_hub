@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}Connexion — INTIC CONGO DIGITAL HUB{% endblock %}
+
+{% block content %}
+<section class="auth-wrap">
+  <div class="card auth-card" style="padding: 32px;">
+    <div style="text-align: center; margin-bottom: 24px;">
+      <img src="{{ url_for('static', filename='img/logo-intic.png') }}" alt="Logo INTIC" class="brand-logo" style="margin: 0 auto 12px; width: 48px; height: 48px;" />
+      <h1 style="margin: 0 0 6px; font-size: 1.4rem; color: var(--intic-dark);">Connexion au Hub</h1>
+      <p style="margin: 0; font-size: 0.9rem; color: var(--intic-muted);">Accédez à votre espace membre ou administrateur</p>
+    </div>
+
+    {% if error is defined and error %}
+      <div class="flash-alert flash-danger" style="margin-bottom: 18px;">
+        <span>{{ error }}</span>
+      </div>
+    {% endif %}
+
+    <form id="loginForm" method="POST" action="{{ url_for('auth.login') }}" novalidate>
+      {% if form is defined %}{{ form.hidden_tag() }}{% endif %}
+
+      <div class="form-group">
+        <label class="form-label" for="username">Identifiant ou E-mail *</label>
+        <input type="text" id="username" name="username" class="form-control"
+               value="{{ form.username.data if form is defined and form.username is defined and form.username.data else '' }}"
+               placeholder="Ex. : franthesa@intic.cd" required />
+        <div class="form-error" data-error-for="username">
+          {% if form is defined and form.username is defined and form.username.errors %}{{ form.username.errors[0] }}{% endif %}
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="password">Mot de passe *</label>
+        <input type="password" id="password" name="password" class="form-control"
+               placeholder="••••••••" required />
+        <div class="form-error" data-error-for="password">
+          {% if form is defined and form.password is defined and form.password.errors %}{{ form.password.errors[0] }}{% endif %}
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block" style="margin-top: 6px;">Se connecter</button>
+    </form>
+
+    <div style="margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--intic-border); text-align: center; font-size: 0.88rem; color: var(--intic-muted);">
+      Pas encore membre ?
+      <a href="{{ url_for('auth.register') }}" style="color: var(--intic-red); font-weight: 600;">Créer un compte</a>
+      <br />
+      <a href="{{ url_for('public.home') }}" style="display: inline-block; margin-top: 8px; color: var(--intic-muted);">← Retour à l'accueil</a>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.getElementById('loginForm').addEventListener('submit', function (e) {
+    let valid = true;
+    ['username', 'password'].forEach(function (id) {
+      const input = document.getElementById(id);
+      const err = document.querySelector('[data-error-for="' + id + '"]');
+      if (!input.value.trim()) {
+        input.style.borderColor = 'var(--intic-red)';
+        err.textContent = 'Ce champ est obligatoire.';
+        valid = false;
+      } else {
+        input.style.borderColor = '';
+        err.textContent = '';
+      }
+    });
+    if (!valid) e.preventDefault();
+  });
+</script>
+{% endblock %}
